@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0; 0 -2; 0 0" dur="4s" repeatCount="indefinite" />
+
+<!-- Headband -->
+<path d="M34 72V62C34 45.4 47.4 32 64 32C80.6 32 94 45.4 94 62V72" stroke="#2A4A7B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="110" stroke-dashoffset="110">
+  <animate attributeName="stroke-dashoffset" from="110" to="0" dur="1.1s" fill="freeze" />
+</path>
+
+<!-- Ear cups -->
+<rect x="27" y="66" width="15" height="24" rx="6" stroke="#2A4A7B" stroke-width="3" stroke-dasharray="80" stroke-dashoffset="80">
+  <animate attributeName="stroke-dashoffset" from="80" to="0" begin="0.6s" dur="0.8s" fill="freeze" />
+</rect>
+<rect x="86" y="66" width="15" height="24" rx="6" stroke="#2A4A7B" stroke-width="3" stroke-dasharray="80" stroke-dashoffset="80">
+  <animate attributeName="stroke-dashoffset" from="80" to="0" begin="0.6s" dur="0.8s" fill="freeze" />
+</rect>
+
+<!-- Microphone boom -->
+<path d="M93 90C93 99 86 104 76 104H70" stroke="#ac2a29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40">
+  <animate attributeName="stroke-dashoffset" from="40" to="0" begin="1.3s" dur="0.6s" fill="freeze" />
+</path>
+<circle cx="65" cy="104" r="5" fill="#ac2a29" opacity="0">
+  <animate attributeName="opacity" from="0" to="1" begin="1.8s" dur="0.3s" fill="freeze" />
+</circle>
+
+<!-- Live pulse -->
+<circle cx="65" cy="104" r="5" stroke="#ac2a29" stroke-width="2" opacity="0">
+  <animate attributeName="r" values="5;12" begin="2.1s" dur="1.6s" repeatCount="indefinite" />
+  <animate attributeName="opacity" values="0.6;0" begin="2.1s" dur="1.6s" repeatCount="indefinite" />
+</circle>
+</g>
+</svg>

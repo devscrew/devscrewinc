@@ -1,4 +1,11 @@
+import { Link } from 'react-router-dom';
 import './Footer.scss';
+import BrandIcon from './BrandIcon';
+import siteConfig from '../config/siteConfig.js';
+import menuConfig from '../config/menuConfig.js';
+
+const { name, tagline, contact, social } = siteConfig;
+const { columns, legal } = menuConfig.footer;
 
 const Footer = () => {
   return (
@@ -6,63 +13,64 @@ const Footer = () => {
       <div className="container footer-content">
         <div className="footer-grid">
           <div className="footer-column footer-about">
-            <h3 className="footer-title">DevsCrew Inc.</h3>
-            <p className="footer-description">
-              Expert NetSuite and SuiteCommerce implementation, customization, and integration services.
-            </p>
+            <h3 className="footer-title">{name}</h3>
+            <p className="footer-description">{tagline}</p>
             <div className="footer-social">
-              <a href="https://www.facebook.com/crewdevs/" className="social-link" aria-label="Facebook">
-                <span className="social-icon">f</span>
-              </a>
-              <a href="#" className="social-link" aria-label="Twitter">
-                <span className="social-icon">t</span>
-              </a>
-              <a href="https://www.linkedin.com/company/devs-crew-inc" className="social-link" aria-label="LinkedIn">
-                <span className="social-icon">in</span>
-              </a>
-              <a href="#" className="social-link" aria-label="Instagram">
-                <span className="social-icon">i</span>
-              </a>
+              {social
+                .filter((item) => item.url)
+                .map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.url}
+                    className="social-link"
+                    aria-label={item.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <BrandIcon name={item.icon} size={18} />
+                  </a>
+                ))}
             </div>
           </div>
 
-          <div className="footer-column footer-links">
-            <h4 className="footer-heading">Services</h4>
-            <ul className="footer-list">
-              <li><a href="/services/netsuite-implementation" className="footer-link">NetSuite Implementation</a></li>
-              <li><a href="/services/suitecommerce-customization" className="footer-link">SuiteCommerce Customization</a></li>
-              <li><a href="/services/integration-services" className="footer-link">Integration Services</a></li>
-              <li><a href="/services/support-maintenance" className="footer-link">Support & Maintenance</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-column footer-links">
-            <h4 className="footer-heading">Company</h4>
-            <ul className="footer-list">
-              <li><a href="/about" className="footer-link">About Us</a></li>
-              <li><a href="/contact" className="footer-link">Contact</a></li>
-              {/* <li><a href="/careers" className="footer-link">Careers</a></li> */}
-              <li><a href="/blog" className="footer-link">Blog</a></li>
-            </ul>
-          </div>
+          {columns.map((column) => (
+            <div key={column.heading} className="footer-column footer-links">
+              <h4 className="footer-heading">{column.heading}</h4>
+              <ul className="footer-list">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link to={link.path} className="footer-link">{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           <div className="footer-column footer-contact">
             <h4 className="footer-heading">Contact</h4>
             <address className="footer-address">
-              <p className="contact-info">A2 Building</p>
-              <p className="contact-info">Silicon Oasis, Dubai, UAE</p>
-              <p className="contact-info">info@devscrew.com</p>
-              <p className="contact-info">+971 (056) 426-1606</p>
+              {contact.address.map((line) => (
+                <p key={line} className="contact-info">{line}</p>
+              ))}
+              <p className="contact-info">
+                <a href={`mailto:${contact.infoEmail}`} className="footer-link">{contact.infoEmail}</a>
+              </p>
+              <p className="contact-info">
+                <a href={`tel:${contact.phone.href}`} className="footer-link">{contact.phone.display}</a>
+              </p>
             </address>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copyright">© {new Date().getFullYear()} DevsCrew Inc. All rights reserved.</p>
-          <div className="footer-legal">
-            <a href="/privacy-policy" className="legal-link">Privacy Policy</a>
-            <a href="/terms-of-service" className="legal-link">Terms of Service</a>
-          </div>
+          <p className="footer-copyright">© {new Date().getFullYear()} {name} All rights reserved.</p>
+          {legal.length > 0 && (
+            <div className="footer-legal">
+              {legal.map((link) => (
+                <Link key={link.path} to={link.path} className="legal-link">{link.label}</Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>

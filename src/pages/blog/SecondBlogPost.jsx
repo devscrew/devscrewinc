@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
+import { getShareLinks } from '../../utils/share';
+import BrandIcon from '../../components/BrandIcon';
 import './SecondBlogPost.scss';
 
 const SecondBlogPost = () => {
+  const share = getShareLinks('/blog/second-blog-post', 'SuiteCommerce Customization: Creating Unique Shopping Experiences');
+
   return (
     <div className="blog-post-detail">
       <article className="blog-post-content">
@@ -132,9 +136,9 @@ const SecondBlogPost = () => {
         <div className="blog-post-share">
           <p>Share this article:</p>
           <div className="social-share-buttons">
-            <a href="#" className="share-button twitter" aria-label="Share on Twitter">🐦</a>
-            <a href="#" className="share-button linkedin" aria-label="Share on LinkedIn">in</a>
-            <a href="#" className="share-button facebook" aria-label="Share on Facebook">📘</a>
+            <a href={share.twitter} target="_blank" rel="noopener noreferrer" className="share-button twitter" aria-label="Share on X (Twitter)"><BrandIcon name="x" size={16} /></a>
+            <a href={share.linkedin} target="_blank" rel="noopener noreferrer" className="share-button linkedin" aria-label="Share on LinkedIn"><BrandIcon name="linkedin" size={16} /></a>
+            <a href={share.facebook} target="_blank" rel="noopener noreferrer" className="share-button facebook" aria-label="Share on Facebook"><BrandIcon name="facebook" size={16} /></a>
           </div>
         </div>
       </article>

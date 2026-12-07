@@ -9,12 +9,12 @@
 // Import base styles
 @import 'base';
 
-// Import component styles
+// Import component styles. 
 @import '../components/Header.scss';
 @import '../components/Footer.scss';
 
 // Import page styles
 @import '../pages/Home.scss';
-@import '../pages/AboutUs.scss';
 @import '../pages/Services.scss';
+@import '../pages/MobileDevelopment.scss';
 @import '../pages/Contact.scss';

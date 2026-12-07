@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import './Header.scss';
 
 // Importing JS config
 import menuConfig from '../config/menuConfig.js';
+import siteConfig from '../config/siteConfig.js';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +16,12 @@ const Header = () => {
   });
   const [currentPath, setCurrentPath] = useState('');
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const closeAll = () => {
+    setIsOpen(false);
+    setOpenLevels({ level1: null, level2: null, level3: null });
+  };
 
   // Close all menus when navigating
   useEffect(() => {
@@ -44,6 +52,15 @@ const Header = () => {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
+  }, []);
+
+  // Escape closes the menu
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeAll();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   // Handle menu hover for desktop - only for top-level items with children
@@ -97,24 +114,18 @@ const Header = () => {
     });
   };
 
-  // Mobile toggle functionality (preserved)
-  const toggleMenu = (path) => {
+  // Mobile tap: open/close a submenu at its own level, keeping its parents open
+  const toggleMenu = (path, level) => {
     setOpenLevels(prev => {
-      if (prev.level1 === path) {
-        // Close this menu and all its descendants
-        return {
-          level1: null,
-          level2: null,
-          level3: null
-        };
-      } else {
-        // Open this menu and close others
-        return {
-          level1: path,
-          level2: null,
-          level3: null
-        };
+      if (level === 1) {
+        return prev.level1 === path
+          ? { level1: null, level2: null, level3: null }
+          : { level1: path, level2: null, level3: null };
       }
+      if (level === 2) {
+        return { ...prev, level2: prev.level2 === path ? null : path, level3: null };
+      }
+      return { ...prev, level3: prev.level3 === path ? null : path };
     });
   };
 
@@ -146,11 +157,14 @@ const Header = () => {
                 }
               }}
               onClick={(e) => {
-                // Mobile click behavior - this only applies to mobile
+                // Desktop: the submenu opens on hover, so a click goes to the page.
+                // Mobile: a tap opens the submenu (it has its own overview link).
                 const isDesktop = window.innerWidth >= 769;
-                if (!isDesktop) {
+                if (isDesktop) {
+                  navigate(item.path);
+                } else {
                   e.preventDefault();
-                  toggleMenu(item.path);
+                  toggleMenu(item.path, level + 1);
                 }
               }}
               aria-expanded={isPathOpen(item.path, level + 1)}
@@ -162,6 +176,17 @@ const Header = () => {
               id={`dropdown-menu-${item.path}`}
               className={`dropdown-menu ${isPathOpen(item.path, level + 1) ? 'open' : ''}`}
             >
+              {/* Mobile only (hidden on desktop in Header.scss): link to the parent page itself */}
+              <div className="nav-item dropdown-overview">
+                <Link
+                  to={item.path}
+                  className={`nav-link ${currentPath === item.path ? 'active' : ''}`}
+                  onClick={closeAll}
+                >
+                  {level === 0 ? `All ${item.label.toLowerCase()}` : 'Overview'}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
               {renderMenuItems(item.submenu, level + 1)}
             </div>
           </div>
@@ -170,14 +195,7 @@ const Header = () => {
             key={item.path}
             to={item.path}
             className={`nav-link ${currentPath === item.path ? 'active' : ''}`}
-            onClick={() => {
-              setIsOpen(false);
-              setOpenLevels({
-                level1: null,
-                level2: null,
-                level3: null
-              });
-            }}
+            onClick={closeAll}
           >
             {item.label}
           </Link>
@@ -191,18 +209,21 @@ const Header = () => {
       <div className="header-container">
         <div className="header-logo">
           <div className="logo-icon">
-            <img src="/img/logo.png" alt="DevsCrew Inc. Logo" />
+            <img src={siteConfig.logo.src} alt={siteConfig.logo.alt} />
           </div>
-          <Link to="/" className="logo-text">DevsCrew Inc.</Link>
+          <Link to="/" className="logo-text">{siteConfig.name}</Link>
         </div>
 
+        {/* Three bars; they turn into an X when the menu is open (styles in Header.scss) */}
         <button
-          className="mobile-menu-toggle"
+          className={`mobile-menu-toggle ${isOpen ? 'active' : ''}`}
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
-          aria-label="Toggle menu"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
         >
-          <span className={`hamburger ${isOpen ? 'active' : ''}`}></span>
+          <span />
+          <span />
+          <span />
         </button>
 
         <nav className={`header-nav ${isOpen ? 'open' : ''}`}>

@@ -45,6 +45,24 @@ const menuConfig = {
               "label": "Development Services"
             }
           ]
+        },
+        {
+          "path": "/mobile-development",
+          "label": "Mobile Development",
+          "submenu": [
+            {
+              "path": "/mobile-development/react-native",
+              "label": "React Native Apps"
+            },
+            {
+              "path": "/mobile-development/flutter",
+              "label": "Flutter Apps"
+            },
+            {
+              "path": "/mobile-development/mobile-experiences",
+              "label": "Mobile Experiences"
+            }
+          ]
         }
       ]
     },
@@ -52,7 +70,36 @@ const menuConfig = {
       "path": "/contact",
       "label": "Contact"
     }
-  ]
+  ],
+
+  // Footer link columns. Internal paths ("/...") use client-side routing.
+  "footer": {
+    "columns": [
+      {
+        "heading": "Services",
+        "links": [
+          { "path": "/netsuite", "label": "NetSuite Implementation" },
+          { "path": "/suitecommerce", "label": "SuiteCommerce Customization" },
+          { "path": "/services", "label": "Integration Services" },
+          { "path": "/mobile-development/react-native", "label": "React Native Apps" },
+          { "path": "/mobile-development/flutter", "label": "Flutter Apps" },
+          { "path": "/services", "label": "Support & Maintenance" }
+        ]
+      },
+      {
+        "heading": "Company",
+        "links": [
+          { "path": "/about", "label": "About Us" },
+          { "path": "/contact", "label": "Contact" },
+          { "path": "/blog", "label": "Blog" }
+        ]
+      }
+    ],
+    // Add these back once the pages exist, e.g.:
+    // { "path": "/privacy-policy", "label": "Privacy Policy" },
+    // { "path": "/terms-of-service", "label": "Terms of Service" }
+    "legal": []
+  }
 };
 
 export default menuConfig;

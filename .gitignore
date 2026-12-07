@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+devscrewinc/node_modules/
 
 # Logs
 logs
@@ -42,3 +43,4 @@ Thumbs.db
 *.pid
 *.seed
 *.pid.lock
+.vercel

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { getShareLinks } from '../utils/share';
+import BrandIcon from '../components/BrandIcon';
 import './Blog.scss';
 
 // Simple markdown parser for blog content
@@ -84,14 +86,14 @@ const Blog = () => {
               </Link>
               <div className="social-share">
                 <span className="share-text">Share:</span>
-                <a href="#" className="share-link" aria-label="Share on Twitter">
-                  <span className="share-icon">🐦</span>
+                <a href={getShareLinks(`/blog/${post.id}`, post.title).twitter} target="_blank" rel="noopener noreferrer" className="share-link" aria-label="Share on X (Twitter)">
+                  <BrandIcon name="x" size={14} />
                 </a>
-                <a href="#" className="share-link" aria-label="Share on LinkedIn">
-                  <span className="share-icon">in</span>
+                <a href={getShareLinks(`/blog/${post.id}`, post.title).linkedin} target="_blank" rel="noopener noreferrer" className="share-link" aria-label="Share on LinkedIn">
+                  <BrandIcon name="linkedin" size={14} />
                 </a>
-                <a href="#" className="share-link" aria-label="Share on Facebook">
-                  <span className="share-icon">📘</span>
+                <a href={getShareLinks(`/blog/${post.id}`, post.title).facebook} target="_blank" rel="noopener noreferrer" className="share-link" aria-label="Share on Facebook">
+                  <BrandIcon name="facebook" size={14} />
                 </a>
               </div>
             </div>

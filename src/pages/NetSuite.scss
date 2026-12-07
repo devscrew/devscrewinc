@@ -1,21 +1,7 @@
+// NOTE: despite the file name, these rules are global. Every page (Home included)
+// gets its section backgrounds and the red CTA band from here, and the re-import
+// below re-applies the base styles after pages/Home.scss. Check Home before changing.
 @import '../assets/scss/index.scss';
-
-// NetSuite Page Styles
-.hero-section--netsuite {
-  background: linear-gradient(135deg, #2A4A7B 0%, #1a305d 100%);
-  color: white;
-  padding: var(--spacing-4xl) 0;
-
-  .section-title {
-    color: white;
-  }
-
-  .hero-description {
-    color: rgba(255, 255, 255, 0.9);
-    max-width: 700px;
-    margin: 0 auto 2rem;
-  }
-}
 
 .services-section {
   background-color: var(--bg-light);

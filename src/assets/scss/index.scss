@@ -131,6 +131,78 @@ img {
   height: auto;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.scroll-target-highlight {
+  animation: scroll-target-pulse 2.2s ease-out;
+}
+
+@keyframes scroll-target-pulse {
+  0%, 35% { box-shadow: 0 0 0 4px rgba(172, 42, 41, 0.35); }
+  100% { box-shadow: 0 0 0 4px rgba(172, 42, 41, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-target-highlight { animation: none; outline: 3px solid rgba(172, 42, 41, 0.4); }
+}
+
+// Scroll-in animation (classes added by components/ScrollReveal.jsx).
+// Content is only hidden once that script has run, so nothing stays invisible without it.
+.reveal-ready .reveal:not(.is-revealed) {
+  opacity: 0;
+}
+
+// `backwards` (not `both`) hands control back to each card's own hover transform afterwards
+.reveal.is-revealed {
+  animation: reveal-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+.reveal.is-revealed.scroll-target-highlight {
+  animation:
+    reveal-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
+    scroll-target-pulse 2.2s ease-out;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Visitors who ask their OS for less motion get no movement anywhere on the site
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal-ready .reveal:not(.is-revealed) {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .reveal-ready .reveal:not(.is-revealed) {
+    opacity: 1;
+  }
+}
+
 .container {
   max-width: 1280px;
   margin: 0 auto;

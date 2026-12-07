@@ -2,14 +2,6 @@
 // Contact Page Styles
 // ==========================================
 
-.contact-container{
-  background-image: url('img/background-image.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
 .contact-section {
   padding-top: 8rem;
 }
@@ -162,6 +154,17 @@
     resize: vertical;
   }
 
+  select.form-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586575' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+    cursor: pointer;
+  }
+
   .btn-primary {
     align-self: flex-start;
     width: fit-content;
@@ -177,6 +180,69 @@
       transform: translateY(-2px);
       box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  // Spam trap field: kept off-screen instead of display:none so bots still fill it in
+  .form-botcheck {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .form-status {
+    padding: 1rem 1.2rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid transparent;
+    line-height: 1.6;
+
+    a {
+      color: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    p {
+      margin-top: 0.25rem;
+    }
+  }
+
+  .form-status--success {
+    background: #ecfdf3;
+    border-color: #abefc6;
+    color: #067647;
+  }
+
+  .form-status--info {
+    background: #eff4ff;
+    border-color: #c7d7fe;
+    color: #2A4A7B;
+  }
+
+  .form-status--error {
+    background: #fef3f2;
+    border-color: #fecdca;
+    color: #b42318;
+  }
+
+  .form-status-reset {
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
   }
 }
 
@@ -189,10 +255,6 @@
   .contact-card,
   .form-card {
     padding: 1.5rem;
-  }
-
-  .contact-container{
-    background-attachment: scroll; // For better mobile performance
   }
 }
 
